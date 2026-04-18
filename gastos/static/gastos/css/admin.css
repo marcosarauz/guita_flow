@@ -1,0 +1,27 @@
+body {
+    background-color: #f0f0f0;
+}
+
+/* Oculta los enlaces de usuario (bienvenida, cerrar sesión, etc.) */
+#user-tools {
+    display: none !important;
+}
+
+/* Quita el margen y estilos por defecto del branding para que el botón luzca limpio */
+#branding h1 {
+    display: none !important;
+}
+
+/* Opcional: Si querés que la barra azul sea más angosta ahora que solo hay un botón */
+#header {
+    padding: 5px 20px !important;
+    background: #2c3e50; /* Podés cambiar el color de la barra aquí */
+}
+
+.card {
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}

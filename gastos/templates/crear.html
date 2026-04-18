@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nuevo Movimiento</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #0f172a; color: white; padding: 40px; display: flex; justify-content: center; }
+        .form-card { background: #1e293b; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h1 { color: #22c55e; margin-top: 0; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #94a3b8; }
+        select, input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
+        button { width: 100%; margin-top: 25px; padding: 12px; background: #22c55e; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; }
+        button:hover { background: #16a34a; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #64748b; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <h1>➕ Nuevo</h1>
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Tipo de Movimiento:</label>
+            <select name="tipo" id="id_tipo" onchange="filtrarCategorias()">
+                <option value="ingreso" {% if tipo_seleccionado == 'ingreso' %}selected{% endif %}>Ingreso</option>
+                <option value="egreso" {% if tipo_seleccionado == 'egreso' %}selected{% endif %}>Egreso</option>
+            </select>
+
+            <label>Monto:</label>
+            <input type="number" step="0.01" name="monto" required>
+
+            <label>Fecha:</label>
+            <input type="date" name="fecha" required>
+
+            <label>Usuario:</label>
+            <select name="usuario" required>
+                {% for u in usuarios %}
+                    <option value="{{ u.id }}">{{ u.nombre }}</option>
+                {% endfor %}
+            </select>
+
+           <label>Categoría:</label>
+<select name="categoria" required>
+    <option value="">-- Seleccione una categoría --</option>
+    {% for cat in categorias %}
+        <option value="{{ cat.id }}">{{ cat.nombre }} ({{ cat.tipo }})</option>
+    {% endfor %}
+</select>
+
+            <button type="submit">Guardar Movimiento</button>
+            <a href="/" class="back-link">Volver al inicio</a>
+        </form>
+    </div>
+
+    <script>
+    function filtrarCategorias() {
+        var tipoSel = document.getElementById('id_tipo').value;
+        var opciones = document.getElementById('id_categoria').options;
+
+        for (var i = 0; i < opciones.length; i++) {
+            var tipoCat = opciones[i].getAttribute('data-tipo');
+            if (tipoCat) {
+                opciones[i].style.display = (tipoCat === tipoSel) ? "block" : "none";
+            }
+        }
+        document.getElementById('id_categoria').value = "";
+    }
+    window.onload = filtrarCategorias;
+    </script>
+</body>
+</html>

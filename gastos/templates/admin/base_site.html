@@ -1,0 +1,100 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'gastos/css/admin.css' %}">
+    <style>
+        /* Estilos del Menú Lateral */
+        #side-menu {
+            position: fixed;
+            top: 0;
+            left: -250px; /* Escondido por defecto */
+            width: 250px;
+            height: 100%;
+            background-color: #1a202c;
+            color: white;
+            transition: all 0.3s ease;
+            z-index: 9999;
+            padding-top: 60px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+        }
+
+        #side-menu a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 18px;
+            color: #cbd5e0;
+            display: block;
+            transition: 0.3s;
+        }
+
+        #side-menu a:hover {
+            background-color: #2d3748;
+            color: #fff;
+        }
+
+        /* El truco del Checkbox para abrir/cerrar */
+        #menu-control { display: none; }
+        
+        #menu-control:checked ~ #side-menu {
+            left: 0; /* Se muestra al marcar el checkbox */
+        }
+
+        /* Botón de Hamburguesa */
+        .menu-btn {
+            cursor: pointer;
+            background: #4a5568;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            user-select: none;
+        }
+
+        .menu-btn:hover { background: #2d3748; }
+
+        /* Overlay para oscurecer el fondo cuando se abre */
+        #menu-control:checked ~ .menu-overlay {
+            display: block;
+        }
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9998;
+        }
+    </style>
+{% endblock %}
+
+{% block branding %}
+<div style="display: flex; align-items: center; gap: 15px; padding: 10px 0;">
+    <input type="checkbox" id="menu-control">
+    <label for="menu-control" class="menu-btn">☰ Menú</label>
+    <div class="menu-overlay"></div>
+
+    <nav id="side-menu">
+        <label for="menu-control" style="position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 20px;">✕</label>
+        <div style="padding: 20px; font-weight: bold; border-bottom: 1px solid #2d3748; margin-bottom: 10px;">GUITAFLOW</div>
+        <a href="{% url 'inicio' %}">🏠 Inicio</a>
+        <a href="{% url 'crear' %}">➕ Registrar Gasto</a>
+        <hr style="border: 0; border-top: 1px solid #2d3748; margin: 10px 0;">
+        <a href="/admin/" style="font-size: 14px; opacity: 0.7;">⚙️ Admin Home</a>
+    </nav>
+
+    <a href="/" style="
+        background-color: #22c55e;
+        color: white;
+        padding: 8px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        display: inline-block;
+    ">
+        🚀 Volver a la App
+    </a>
+</div>
+{% endblock %}

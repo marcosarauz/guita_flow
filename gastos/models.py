@@ -1,22 +1,18 @@
 from django.db import models
-
-class Usuario(models.Model):
-    nombre = models.CharField(max_length=100)
-
-    def __str__(self):
-        return self.nombre
-
+from django.contrib.auth.models import User 
 
 class Categoria(models.Model):
     TIPO_CHOICES = [
         ('ingreso', 'Ingreso'),
         ('egreso', 'Egreso'),
     ]
+
     nombre = models.CharField(max_length=100)
-    tipo = models.CharField(max_length=10, choices=TIPO_CHOICES, default='egreso') # <--- Agregamos esto
+    tipo = models.CharField(max_length=10, choices=TIPO_CHOICES, default='egreso')
 
     def __str__(self):
         return f"{self.nombre} ({self.tipo})"
+
 
 class Movimiento(models.Model):
     TIPO_CHOICES = [
@@ -24,7 +20,7 @@ class Movimiento(models.Model):
         ('egreso', 'Egreso'),
     ]
 
-    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)  # 👈 CAMBIO CLAVE
     categoria = models.ForeignKey(Categoria, on_delete=models.SET_NULL, null=True)
 
     tipo = models.CharField(max_length=10, choices=TIPO_CHOICES)

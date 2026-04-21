@@ -3,69 +3,159 @@
 
 {% block extrastyle %}
     {{ block.super }}
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{% static 'gastos/css/admin.css' %}">
+
     <style>
-        /* Estilos del Menú Lateral */
-        #side-menu {
-            position: fixed;
-            top: 0;
-            left: -250px; /* Escondido por defecto */
-            width: 250px;
-            height: 100%;
-            background-color: #1a202c;
-            color: white;
-            transition: all 0.3s ease;
-            z-index: 9999;
-            padding-top: 60px;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.5);
-        }
+    html, body, #container, #content {
+        background-color: #121212 !important;
+        color: #e4e4e4 !important;
+        font-family: 'Poppins', sans-serif;
+    }
 
-        #side-menu a {
-            padding: 15px 25px;
-            text-decoration: none;
-            font-size: 18px;
-            color: #cbd5e0;
-            display: block;
-            transition: 0.3s;
-        }
+    #header {
+        background: #1f2a36 !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
 
-        #side-menu a:hover {
-            background-color: #2d3748;
-            color: #fff;
-        }
+    .module, .card, .form-row, .results {
+        background: #1e1e1e !important;
+        color: #ffffff !important;
+        border-radius: 12px !important;
+        padding: 15px !important;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        transition: 0.2s;
+    }
 
-        /* El truco del Checkbox para abrir/cerrar */
-        #menu-control { display: none; }
-        
-        #menu-control:checked ~ #side-menu {
-            left: 0; /* Se muestra al marcar el checkbox */
-        }
+    .module:hover {
+        transform: translateY(-3px);
+    }
 
-        /* Botón de Hamburguesa */
-        .menu-btn {
-            cursor: pointer;
-            background: #4a5568;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 5px;
-            font-weight: bold;
-            display: inline-block;
-            user-select: none;
-        }
+    .module h2 {
+        background: linear-gradient(90deg, #3b82f6, #06b6d4) !important;
+        color: white !important;
+        padding: 10px !important;
+        border-radius: 8px;
+        font-size: 15px;
+    }
 
-        .menu-btn:hover { background: #2d3748; }
+    h1, h2, h3, h4, h5, h6, p, label {
+        color: #ffffff !important;
+    }
 
-        /* Overlay para oscurecer el fondo cuando se abre */
-        #menu-control:checked ~ .menu-overlay {
-            display: block;
-        }
-        .menu-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 9998;
-        }
+    a {
+        color: #4da3ff !important;
+    }
+
+    a:hover {
+        color: #82cfff !important;
+    }
+
+    button, .button, input[type="submit"] {
+        background-color: #2c3e50 !important;
+        color: #ffffff !important;
+        border-radius: 6px;
+        padding: 6px 12px;
+        border: none;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background-color: #34495e !important;
+    }
+
+    .deletelink, .button.default {
+        background-color: #e74c3c !important;
+    }
+
+    input, select, textarea {
+        background-color: #2a2a2a !important;
+        color: white !important;
+        border: 1px solid #444 !important;
+        border-radius: 5px;
+    }
+
+    #recent-actions-module {
+        background: #1e1e1e !important;
+        border-radius: 12px;
+        padding: 15px;
+    }
+
+    .actionlist li {
+        background: #2a2a2a;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        padding: 10px;
+        transition: 0.2s;
+    }
+
+    .actionlist li:hover {
+        background: #333;
+    }
+
+    #side-menu {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        width: 260px;
+        height: 100%;
+        background-color: #0f172a;
+        color: white;
+        transition: all 0.3s ease;
+        z-index: 9999;
+        padding-top: 60px;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.6);
+    }
+
+    #side-menu a {
+        padding: 15px 25px;
+        text-decoration: none;
+        font-size: 16px;
+        color: #cbd5e0;
+        display: block;
+        transition: 0.2s;
+    }
+
+    #side-menu a:hover {
+        background-color: #1e293b;
+        color: #fff;
+    }
+
+    #menu-control { display: none; }
+    
+    #menu-control:checked ~ #side-menu {
+        left: 0;
+    }
+
+    .menu-btn {
+        cursor: pointer;
+        background: #334155;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    .menu-btn:hover {
+        background: #1e293b;
+    }
+
+    .menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        z-index: 9998;
+    }
+
+    #menu-control:checked ~ .menu-overlay {
+        display: block;
+    }
     </style>
 {% endblock %}
 
@@ -77,24 +167,30 @@
 
     <nav id="side-menu">
         <label for="menu-control" style="position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 20px;">✕</label>
-        <div style="padding: 20px; font-weight: bold; border-bottom: 1px solid #2d3748; margin-bottom: 10px;">GUITAFLOW</div>
+        <div style="padding: 20px; font-weight: bold; border-bottom: 1px solid #1e293b; margin-bottom: 10px;">
+            GUITAFLOW
+        </div>
+
         <a href="{% url 'inicio' %}">🏠 Inicio</a>
         <a href="{% url 'crear' %}">➕ Registrar Gasto</a>
-        <hr style="border: 0; border-top: 1px solid #2d3748; margin: 10px 0;">
-        <a href="/admin/" style="font-size: 14px; opacity: 0.7;">⚙️ Admin Home</a>
+
+        <hr style="border: 0; border-top: 1px solid #1e293b; margin: 10px 0;">
+
+        <a href="/admin/" style="font-size: 14px; opacity: 0.7;">⚙️ Panel
+
+        </a>
     </nav>
 
     <a href="/" style="
-        background-color: #22c55e;
+        background: linear-gradient(90deg, #22c55e, #16a34a);
         color: white;
         padding: 8px 18px;
         border-radius: 6px;
         text-decoration: none;
         font-size: 14px;
-        font-weight: bold;
-        display: inline-block;
+        font-weight: 600;
     ">
-        🚀 Volver a la App
+       🏠 Inicio
     </a>
 </div>
 {% endblock %}
